@@ -1,4 +1,4 @@
-/* Gera as páginas "Qual fio e disjuntor para <aparelho>" a partir dos dados abaixo e de nbr5410.js.
+/* Gera as páginas de fio e disjuntor por aparelho, "fio X mm² quantos amperes" e tomada 10 A x 20 A, a partir de nbr5410.js.
    Uso, na raiz do projeto:  node gerar-aparelhos.js
    Depois rode:              python3 atualizar-site.py <páginas geradas>  */
 const fs = require('fs');
@@ -18,6 +18,11 @@ const APARELHOS = [
   { slug: 'micro-ondas', nome: 'micro-ondas', curto: 'Micro-ondas', p: 1400, v: [127, 220], tipo: 'microondas', faixa: '1.200 a 1.600 W (consumo, não a potência de cozimento)' },
   { slug: 'lava-loucas', nome: 'lava-louças', curto: 'Lava-louças', p: 1800, v: [127, 220], tipo: 'lavaloucas', faixa: '1.200 a 2.000 W' },
   { slug: 'air-fryer', nome: 'air fryer', curto: 'Air fryer', p: 1500, v: [127, 220], tipo: 'airfryer', faixa: '1.200 a 1.800 W' },
+  { slug: 'geladeira', nome: 'geladeira', curto: 'Geladeira', p: 250, v: [127, 220], tipo: 'geladeira', faixa: '100 a 400 W em funcionamento (frost free e duplex no topo da faixa)' },
+  { slug: 'maquina-de-lavar', nome: 'máquina de lavar roupas', curto: 'Máquina de lavar', p: 1500, v: [127, 220], tipo: 'lavanderia', faixa: '500 W (sem aquecimento) a 2.000 W (com aquecimento de água)' },
+  { slug: 'secadora-de-roupas', nome: 'secadora de roupas', curto: 'Secadora de roupas', p: 2500, v: [220, 127], tipo: 'lavanderia', faixa: '1.500 a 3.000 W' },
+  { slug: 'ferro-de-passar', nome: 'ferro de passar', curto: 'Ferro de passar', p: 1200, v: [127, 220], tipo: 'portatil', faixa: '1.000 a 2.400 W (ferros a vapor de base cerâmica no topo)' },
+  { slug: 'aquecedor-eletrico', nome: 'aquecedor elétrico de ambiente', curto: 'Aquecedor elétrico', p: 2000, v: [127, 220], tipo: 'portatil', faixa: '1.500 a 2.400 W' },
 ];
 
 const CUIDADOS = {
@@ -59,6 +64,23 @@ const CUIDADOS = {
   ],
 };
 
+Object.assign(CUIDADOS, {
+  geladeira: [
+    ['Tomada de uso geral serve', 'Com corrente de 1 a 3 A, a geladeira pode ficar num circuito de tomadas comum, de 2,5 mm². Não precisa de circuito exclusivo.'],
+    ['Partida do compressor', 'Na partida o compressor puxa várias vezes a corrente normal por instantes. Prefira disjuntor curva C no circuito e evite benjamim.'],
+    ['Sem extensão comprida', 'Extensão fina e longa derruba a tensão na partida do compressor. Ligue direto na tomada.'],
+  ],
+  lavanderia: [
+    ['Circuito exclusivo da área de serviço', 'As tomadas da área de serviço ficam em circuitos só desses locais (NBR 5410, 9.5.3.2), e com DR de 30 mA (5.1.3.2.2).'],
+    ['Plugue de 20 A', 'Acima de 10 A o aparelho vem com plugue de 20 A, que só entra em tomada de 20 A. Não use adaptador.'],
+    ['Aterramento obrigatório', 'Máquina e secadora ficam em local úmido e têm carcaça metálica: o fio terra é indispensável.'],
+  ],
+  portatil: [
+    ['Confira o plugue', 'Acima de 1.270 W em 127 V (ou 2.200 W em 220 V) o aparelho passa de 10 A e vem com plugue de 20 A.'],
+    ['Nada de extensão comum', 'Extensões e benjamins comuns aguentam 10 A. Aquecedor e ferro ligados neles aquecem os contatos.'],
+    ['Não divida com outro aparelho forte', 'Aquecedor e ferro no mesmo circuito de 127 V somam mais de 25 A e derrubam o disjuntor.'],
+  ],
+});
 const FAQ = {
   chuveiro: p => [
     [`Posso ligar chuveiro de ${p} W em 127 V?`, 'Chuveiros dessa potência são fabricados para 220 V. Em 127 V a corrente passaria de 50 A, com fio e disjuntor muito maiores.'],
@@ -75,6 +97,9 @@ const FAQ = {
   forno: () => [['Forno e cooktop podem dividir o circuito?', 'Não. Cada um passa de 10 A e precisa de circuito próprio.']],
   microondas: () => [['Micro-ondas precisa de circuito exclusivo?', 'Em 127 V, sim, porque passa de 10 A. Em 220 V pode ficar num circuito de tomadas da cozinha, se a soma das cargas couber.']],
   lavaloucas: () => [['Lava-louças pode ficar na tomada da pia?', 'Pode, se o circuito for dimensionado para ela e a tomada for de 20 A quando a corrente passar de 10 A.']],
+  geladeira: () => [['Geladeira precisa de tomada de 20 A?', 'Não. A corrente fica bem abaixo de 10 A; a tomada de 10 A atende. Use a de 20 A só se o plugue da geladeira for de 20 A.'], ['Posso desligar a geladeira no disjuntor?', 'Pode, mas espere alguns minutos antes de religar para o compressor equalizar a pressão.']],
+  lavanderia: () => [['Máquina de lavar e secadora podem ficar no mesmo circuito?', 'Em 127 V a soma costuma passar de 25 A: use circuitos separados. Em 220 V, confira a soma das correntes com a capacidade do fio.']],
+  portatil: () => [['Por que o aquecedor derrete a tomada?', 'Uso contínuo perto da corrente máxima aquece os contatos. Use tomada de 20 A em bom estado, sem benjamim, e não deixe o aparelho ligado em extensão.']],
   airfryer: () => [['Por que a air fryer desarma o disjuntor?', 'Ela soma corrente com outros aparelhos do mesmo circuito. Ligue em tomada de circuito com folga ou crie um circuito para a bancada.']],
 };
 
@@ -84,16 +109,18 @@ const lmax = (ib, s, v) => Math.floor(0.04 * v * s / (2 * N.resistividade('cobre
 
 function calcular(a, v) {
   const ib = N.corrente(a.p, v);
-  const base = N.dimensionar(ib, { tipo: 'forca' });
-  const agrup = [2, 3].map(c => N.dimensionar(ib, { tipo: 'forca', circuitos: c }));
-  return { v, ib, base, agrup };
+  const min10 = r => { if (r && r.cabo && r.in < 10 && r.cabo.iz >= 10) r.in = 10; return r; };
+  const base = min10(N.dimensionar(ib, { tipo: 'forca' }));
+  const agrup = [2, 3].map(c => min10(N.dimensionar(ib, { tipo: 'forca', circuitos: c })));
+  const rec = base && base.cabo && base.cabo.iz - base.in < 1 ? agrup[0] : base; // sem folga → recomenda o caso de 2 circuitos
+  return { v, ib, base, agrup, rec };
 }
 
 function corpo(a) {
   const r = a.v.map(v => calcular(a, v));
   const ar = a.tipo === 'ar';
   const principal = r[0];
-  const resumo = r.map(x => `Em <strong>${x.v} V</strong> (${br(x.ib)} A): fio de <strong>${br(x.base.cabo.secao)} mm²</strong> e disjuntor ${ar ? `indicado no manual, curva C (até <strong>${br(x.base.cabo.iz, 0)} A</strong> com esse fio)` : `de <strong>${x.base.in} A</strong>`}${x.ib > 10 ? ', em circuito exclusivo' : ''}.`).join(' ');
+  const resumo = r.map(x => `Em <strong>${x.v} V</strong> (${br(x.ib)} A): fio de <strong>${br(x.rec.cabo.secao)} mm²</strong> e disjuntor ${ar ? `indicado no manual, curva C (até <strong>${br(x.rec.cabo.iz, 0)} A</strong> com esse fio)` : `de <strong>${x.rec.in} A</strong>`}${x.rec !== x.base ? ` (o mínimo pela norma, ${br(x.base.cabo.secao)} mm² e ${x.base.in} A, fica sem folga)` : ''}${x.ib > 10 ? ', em circuito exclusivo' : ''}.`).join(' ');
   const faixa = a.faixa ? ` Potência elétrica típica: ${a.faixa}; usamos ${mil(a.p)} W.` : '';
   const linhas = r.map(x => `          <tr><td class="highlight" data-label="Tensão">${x.v} V</td><td data-label="Corrente">${br(x.ib)} A</td><td data-label="Fio mínimo">${br(x.base.cabo.secao)} mm²</td><td data-label="Disjuntor">${x.base.in} A</td><td data-label="Conferência">${br(x.ib)} ≤ ${x.base.in} ≤ ${br(x.base.cabo.iz)} A</td></tr>`).join('\n');
   const agrupL = r.map(x => `          <tr><td class="highlight" data-label="Tensão">${x.v} V</td><td data-label="Sozinho">${br(x.base.cabo.secao)} mm²</td><td data-label="2 circuitos">${br(x.agrup[0].cabo.secao)} mm²</td><td data-label="3 circuitos">${br(x.agrup[1].cabo.secao)} mm²</td></tr>`).join('\n');
@@ -184,7 +211,7 @@ const SCRIPT = `<script src="/nbr5410.js?v=1"></script>
 function montar({ slug, titulo, desc, crumb, h1, sub, corpoHtml, ld, script = '' }) {
   const m = fs.readFileSync(MODELO, 'utf8');
   let head = m.slice(0, m.indexOf('</head>'));
-  const oldT = 'Diferença entre TUG e TUE nas Tomadas — Guia Elétrica Fácil';
+  const oldT = head.match(/<title>([^<]*)<\/title>/)[1];
   const oldD = head.match(/<meta name="description" content="([^"]*)"/)[1];
   head = head.split(oldT).join(titulo).split(oldD).join(desc).split(BASE + 'diferenca-tug-tue.html').join(BASE + slug)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '');
@@ -205,6 +232,13 @@ ${corpoHtml}<!-- editorial-stamp --><aside></aside>`;
 const migalha = (itens) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: [['Início', BASE]].concat(itens).map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
 
+function tituloCurto(a, x) {
+  const resp = a.tipo === 'ar' ? `${br(x.rec.cabo.secao)} mm²` : `${br(x.rec.cabo.secao)} mm² e ${x.rec.in} A`;
+  const base = `Fio e Disjuntor para ${a.curto}: ${resp}`;
+  const comV = `${base} (${x.v} V)`;
+  return comV.length <= 60 ? comV : base;
+}
+
 function pagina(a) {
   const slug = `fio-e-disjuntor-${a.slug}.html`;
   const r = a.v.map(v => calcular(a, v));
@@ -212,8 +246,10 @@ function pagina(a) {
   const faqHtml = `  <section>\n    <div class="section-inner">\n      <h2>Perguntas frequentes</h2>\n${faq.map(([q, t]) => `      <div class="info-box" style="margin-top:12px"><h4>${q}</h4><p>${t}</p></div>`).join('\n')}\n      <p class="section-note" style="margin-top:24px">Outros aparelhos: <a href="/fio-e-disjuntor-por-aparelho.html" style="color:var(--yellow)">tabela de fio e disjuntor por aparelho</a>.</p>\n    </div>\n  </section>\n`;
   montar({
     slug,
-    titulo: `Qual fio e disjuntor para ${a.nome}? — Guia Elétrica Fácil`,
-    desc: `Fio e disjuntor para ${a.nome}: ` + r.map(x => `${x.v} V, ${br(x.ib)} A, ${br(x.base.cabo.secao)} mm² e ${x.base.in} A`).join('; ') + '. Com agrupamento, distância máxima e cuidados de instalação.',
+    titulo: tituloCurto(a, r[0]),
+    desc: a.tipo === 'ar'
+      ? `${a.curto}: fio de ${br(r[0].base.cabo.secao)} mm² ` + r.map(x => `em ${x.v} V (${br(x.ib)} A)`).join(' e ') + ', disjuntor do manual, curva C, em circuito próprio. Tabela, calculadora e cuidados.'
+      : `${a.curto} — ` + r.map(x => `${x.v} V: ${br(x.ib)} A, fio ${br(x.rec.cabo.secao)} mm², disjuntor ${x.rec.in} A`).join(' · ') + '. Tabela, calculadora e cuidados.',
     crumb: `<a href="/fio-e-disjuntor-por-aparelho.html">Por aparelho</a> → ${a.curto}`,
     h1: `Qual fio e disjuntor para <em>${a.nome}</em>?`,
     sub: 'Resposta direta pela NBR 5410, com o efeito do agrupamento de circuitos e a distância máxima até o quadro.',
@@ -252,15 +288,152 @@ ${rows}
 `;
 }
 
+// ---------------------------------------------------------------- Fio X mm² aguenta quantos amperes
+const FIOS = [
+  { s: 1.5, slug: '1-5mm', usos: ['Circuitos de iluminação (é a seção mínima para iluminação, Tabela 47)', 'Não é permitido em tomadas: para força o mínimo é 2,5 mm²'] },
+  { s: 4, slug: '4mm', usos: ['Chuveiro de até 5500 W em 220 V', 'Torneira elétrica de 4500 a 5500 W em 220 V', 'Forno elétrico em 127 V', 'Circuitos de 20 A agrupados no mesmo eletroduto'] },
+  { s: 6, slug: '6mm', usos: ['Chuveiro de 6800 a 7800 W em 220 V', 'Cooktop de indução de 4 bocas', 'Carregador de carro elétrico de 7,4 kW', 'Ar-condicionado grande ou central em 220 V'] },
+  { s: 10, slug: '10mm', usos: ['Chuveiro de 5500 W em 127 V', 'Carregador de carro elétrico com folga ou circuito longo', 'Alimentador de quadro de apartamento pequeno'] },
+  { s: 16, slug: '16mm', usos: ['Alimentador do quadro de uma casa (depende da demanda e da distribuidora)', 'Circuitos de 50 a 63 A'] },
+];
+const tipoFio = s => s === 1.5 ? 'iluminacao' : 'forca';
+function paginaFio(F) {
+  const linha = N.TABELA36_B1.find(l => l[0] === F.s), iz2 = linha[1], iz3 = linha[2];
+  const maxDisj = iz => N.DISJUNTORES.filter(d => d <= iz).pop();
+  const dmax = maxDisj(iz2), S = br(F.s);
+  const conds = [['Sozinho no eletroduto, 30 °C', 30, 1], ['2 circuitos juntos', 30, 2], ['3 circuitos juntos', 30, 3], ['Local a 40 °C (forro, telhado)', 40, 1], ['3 circuitos juntos a 40 °C', 40, 3]];
+  const linhasCond = conds.map(([n, t, c]) => { const iz = iz2 * N.FATOR_TEMPERATURA_PVC[t] * N.FATOR_AGRUPAMENTO[c], d = maxDisj(iz);
+    return `          <tr><td class="highlight" data-label="Situação">${n}</td><td data-label="Aguenta">${br(Math.floor(iz * 10) / 10)} A</td><td data-label="Disjuntor máximo">${d ? d + ' A' : '—'}</td></tr>`; }).join('\n');
+  const pot = [127, 220].map(v => `          <tr><td class="highlight" data-label="Tensão">${v} V</td><td data-label="Disjuntor">${dmax} A</td><td data-label="Potência máxima">${mil(dmax * v)} W</td><td data-label="Distância máx.">${lmax(dmax, F.s, v)} m</td></tr>`).join('\n');
+  const slug = `fio-${F.slug}-quantos-amperes.html`;
+  const faq = [
+    [`Fio de ${S} mm² aguenta quantos watts?`, `Com disjuntor de ${dmax} A: até ${mil(dmax * 127)} W em 127 V e ${mil(dmax * 220)} W em 220 V, com o fio sozinho no eletroduto. Agrupado ou em local quente, menos.`],
+    [`Qual disjuntor usar com fio de ${S} mm²?`, `No máximo ${dmax} A na condição de referência (Iz = ${br(iz2)} A). Com outros circuitos no mesmo eletroduto o limite cai; veja a tabela acima.`],
+    ['Flexível e rígido aguentam a mesma corrente?', 'Sim. Na Tabela 36 a capacidade depende da seção, do material, da isolação e do método de instalação, não do tipo de encordoamento.'],
+  ];
+  const corpoHtml = `  <section>
+    <div class="section-inner">
+      <div class="answer">
+        <h2>Resposta rápida</h2>
+        <p>O fio de <strong>${S} mm²</strong> aguenta <strong>${br(iz2)} A</strong> com 2 condutores carregados (circuito monofásico ou bifásico) e <strong>${br(iz3)} A</strong> com 3 (trifásico), em eletroduto embutido a 30 °C. O disjuntor máximo é de <strong>${dmax} A</strong>, o que dá até ${mil(dmax * 127)} W em 127 V e ${mil(dmax * 220)} W em 220 V.${F.s === 1.5 ? ' Só pode ser usado em iluminação.' : ''}</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="section-inner">
+      <h2>Quanto o fio de ${S} mm² aguenta em cada situação</h2>
+      <p class="section-note">Cobre, isolação PVC, 2 condutores carregados. ${N.EDICAO}, Tabelas 36, 40 e 42.</p>
+      <table class="full-table">
+        <thead><tr><th>Situação</th><th>Aguenta</th><th>Disjuntor máximo</th></tr></thead>
+        <tbody>
+${linhasCond}
+        </tbody>
+      </table>
+      <h2 style="margin-top:40px">Potência e distância máxima</h2>
+      <p class="section-note">Com o disjuntor máximo, fio sozinho no eletroduto. Distância só de ida para queda de tensão de 4% (item 6.2.7), cobre a 70 °C.</p>
+      <table class="full-table">
+        <thead><tr><th>Tensão</th><th>Disjuntor</th><th>Potência máxima</th><th>Distância máxima</th></tr></thead>
+        <tbody>
+${pot}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section style="background:var(--surface)">
+    <div class="section-inner">
+      <h2>Onde o fio de ${S} mm² é usado</h2>
+      <div class="steps">
+${F.usos.map(u => `        <div class="step"><p>${u}</p></div>`).join('\n')}
+      </div>
+      <p class="section-note" style="margin-top:20px">Outras bitolas: ${FIOS.filter(x => x !== F).map(x => `<a href="/fio-${x.slug}-quantos-amperes.html" style="color:var(--yellow)">${br(x.s)} mm²</a>`).concat('<a href="/fio-2-5mm-quantos-amperes.html" style="color:var(--yellow)">2,5 mm²</a>').join(' · ')} · <a href="/bitola-de-fios.html" style="color:var(--yellow)">tabela completa</a> · <a href="/calculadora-bitola-cabo.html" style="color:var(--yellow)">calculadora de bitola</a></p>
+    </div>
+  </section>
+  <section>
+    <div class="section-inner">
+      <!--dx:cabo--><!--/dx:cabo-->
+      <h2>Perguntas frequentes</h2>
+${faq.map(([q, t]) => `      <div class="info-box" style="margin-top:12px"><h4>${q}</h4><p>${t}</p></div>`).join('\n')}
+    </div>
+  </section>
+`;
+  montar({
+    slug, titulo: `Fio ${S} mm² Aguenta Quantos Amperes? ${br(iz2)} A (Tabela)`,
+    desc: `O fio de ${S} mm² aguenta ${br(iz2)} A (${br(iz3)} A no trifásico). Disjuntor máximo de ${dmax} A: até ${mil(dmax * 127)} W em 127 V e ${mil(dmax * 220)} W em 220 V.`,
+    crumb: `<a href="/bitola-de-fios.html">Bitola de fios</a> → ${S} mm²`,
+    h1: `Fio de ${S} mm² aguenta <em>quantos amperes?</em>`,
+    sub: 'Capacidade pela NBR 5410, com agrupamento, temperatura, potência em 127 V e 220 V e distância máxima.',
+    corpoHtml,
+    ld: [migalha([['Bitola de fios', BASE + 'bitola-de-fios.html'], [`Fio ${S} mm²`, BASE + slug]]),
+      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, t]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: t } })) }],
+  });
+  return slug;
+}
+
+// ---------------------------------------------------------------- Tomada 10 A ou 20 A
+function paginaTomada() {
+  const faq = [
+    ['Posso ligar plugue de 10 A em tomada de 20 A?', 'Pode. A tomada de 20 A aceita os dois plugues. O contrário não: o pino de 20 A é mais grosso e não entra na tomada de 10 A, de propósito.'],
+    ['Posso usar adaptador para ligar plugue de 20 A em tomada de 10 A?', 'Não. O adaptador derrota a proteção do padrão: a tomada de 10 A passa a conduzir mais corrente do que suporta e aquece.'],
+    ['Basta trocar a tomada de 10 A por uma de 20 A?', 'Só se o circuito for de 2,5 mm² ou mais e a soma dos aparelhos ligados nele couber no disjuntor. Trocar só a tomada não aumenta a capacidade do fio.'],
+  ];
+  const lin = [[10, '4,0 mm'], [20, '4,8 mm']].map(([a, p]) => `          <tr><td class="highlight" data-label="Tomada">${a} A</td><td data-label="Pino">${p}</td><td data-label="127 V">até ${mil(a * 127)} W</td><td data-label="220 V">até ${mil(a * 220)} W</td></tr>`).join('\n');
+  const exemplos = [['Air fryer de 1.500 W', 1500], ['Micro-ondas (consumo de 1.400 W)', 1400], ['Ferro de passar de 1.200 W', 1200], ['Secador de cabelo de 2.000 W', 2000], ['Geladeira de 250 W', 250], ['Notebook (65 W)', 65]]
+    .map(([n, p]) => `          <tr><td class="highlight" data-label="Aparelho">${n}</td><td data-label="127 V">${p / 127 > 10 ? '20 A' : '10 A'} (${br(p / 127)} A)</td><td data-label="220 V">${p / 220 > 10 ? '20 A' : '10 A'} (${br(p / 220)} A)</td></tr>`).join('\n');
+  montar({
+    slug: 'tomada-10a-ou-20a.html',
+    titulo: 'Tomada 10 A ou 20 A: Quantos Watts Cada Uma Aguenta',
+    desc: 'Tomada de 10 A aguenta até 1.270 W em 127 V e 2.200 W em 220 V; a de 20 A, até 2.540 W e 4.400 W. Como saber qual usar e por que não usar adaptador.',
+    crumb: 'Tomada 10 A ou 20 A',
+    h1: 'Tomada de <em>10 A ou 20 A</em>?',
+    sub: 'Quantos watts cada tomada aguenta, como reconhecer pelo pino e quais aparelhos precisam da de 20 A.',
+    corpoHtml: `  <section>
+    <div class="section-inner">
+      <div class="answer"><h2>Resposta rápida</h2><p>A tomada de <strong>10 A</strong> aguenta até <strong>1.270 W em 127 V</strong> e <strong>2.200 W em 220 V</strong>. A de <strong>20 A</strong> aguenta o dobro: 2.540 W e 4.400 W. Aparelho com plugue de pino grosso (4,8 mm) é de 20 A e só entra em tomada de 20 A.</p></div>
+      <table class="full-table" style="margin-top:28px">
+        <thead><tr><th>Tomada</th><th>Diâmetro do pino</th><th>127 V</th><th>220 V</th></tr></thead>
+        <tbody>
+${lin}
+        </tbody>
+      </table>
+      <p class="section-note" style="margin-top:12px">Padrão brasileiro de plugues e tomadas (ABNT NBR 14136). Acima de 20 A não existe plugue: o aparelho é ligado direto, como chuveiro e cooktop.</p>
+    </div>
+  </section>
+  <section style="background:var(--surface)">
+    <div class="section-inner">
+      <h2>Qual tomada cada aparelho precisa</h2>
+      <table class="full-table">
+        <thead><tr><th>Aparelho</th><th>Em 127 V</th><th>Em 220 V</th></tr></thead>
+        <tbody>
+${exemplos}
+        </tbody>
+      </table>
+      <div class="info-box"><h4>A tomada não manda sozinha</h4><p>A tomada de 20 A precisa estar num circuito com fio de pelo menos 2,5 mm² e disjuntor de até 20 A. Para não deixar a proteção acima do que a tomada suporta, use tomadas de 20 A em circuitos com disjuntor de 16 A ou 20 A. Veja <a href="/fio-e-disjuntor-por-aparelho.html" style="color:var(--yellow)">fio e disjuntor por aparelho</a>.</p></div>
+    </div>
+  </section>
+  <section>
+    <div class="section-inner">
+      <h2>Perguntas frequentes</h2>
+${faq.map(([q, t]) => `      <div class="info-box" style="margin-top:12px"><h4>${q}</h4><p>${t}</p></div>`).join('\n')}
+    </div>
+  </section>
+`,
+    ld: [migalha([['Tomada 10 A ou 20 A', BASE + 'tomada-10a-ou-20a.html']]),
+      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, t]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: t } })) }],
+  });
+  return 'tomada-10a-ou-20a.html';
+}
+
 const geradas = APARELHOS.map(pagina);
+const fios = FIOS.map(paginaFio);
+const tomada = paginaTomada();
 montar({
   slug: 'fio-e-disjuntor-por-aparelho.html',
-  titulo: 'Fio e disjuntor por aparelho: tabela completa — Guia Elétrica Fácil',
-  desc: 'Tabela de fio e disjuntor para chuveiro, ar-condicionado, cooktop de indução, forno, micro-ondas, air fryer, lava-louças e carregador, pela NBR 5410.',
+  titulo: 'Fio e Disjuntor por Aparelho: Tabela Completa — Guia Elétrica Fácil',
+  desc: 'Fio e disjuntor de chuveiro, ar-condicionado, cooktop, forno, micro-ondas, air fryer, máquina de lavar, geladeira e mais, em ordem de corrente.',
   crumb: 'Fio e disjuntor por aparelho',
   h1: 'Fio e disjuntor <em>por aparelho</em>',
   sub: 'Corrente, fio mínimo e disjuntor dos aparelhos mais comuns da casa, em ordem de corrente.',
   corpoHtml: indice(geradas),
   ld: [migalha([['Fio e disjuntor por aparelho', BASE + 'fio-e-disjuntor-por-aparelho.html']])],
 });
-console.log(['fio-e-disjuntor-por-aparelho.html'].concat(geradas.map(g => g.slug)).join(' '));
+console.log(['fio-e-disjuntor-por-aparelho.html', tomada].concat(fios, geradas.map(g => g.slug)).join(' '));

@@ -35,4 +35,27 @@ t('páginas: pares [seção, Iz] iguais à Tabela 36', () => {
   }
   assert.deepStrictEqual(erros, []);
 });
+
+// Coerência das tabelas: em toda linha com fio, corrente e disjuntor, vale Ib ≤ In ≤ Iz; e nada acima de 20 A em tomada.
+t('tabelas: Ib ≤ In ≤ Iz e sem tomada acima de 20 A', () => {
+  const erros = [], num = x => parseFloat(x.replace(/\./g, '').replace(',', '.'));
+  const limpa = x => x.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  for (const f of fs.readdirSync(raiz).filter(f => f.endsWith('.html'))) {
+    const s = fs.readFileSync(path.join(raiz, f), 'utf8');
+    for (const tab of s.match(/<table[\s\S]*?<\/table>/g) || []) {
+      const cab = (tab.match(/<th[^>]*>[\s\S]*?<\/th>/g) || []).map(h => limpa(h).toLowerCase());
+      const iC = cab.findIndex(h => h.includes('corrente')), iD = cab.findIndex(h => h.includes('disjuntor')), iT = cab.indexOf('tomada');
+      for (const tr of tab.match(/<tr>[\s\S]*?<\/tr>/g) || []) {
+        const td = (tr.match(/<td[^>]*>[\s\S]*?<\/td>/g) || []).map(limpa);
+        const fio = td.join(' | ').match(/(\d+(?:,\d+)?)\s*mm²/);
+        if (!td.length || !fio || iC < 0 || !td[iC]) continue;
+        const ib = num((td[iC].match(/[\d.,]+/) || ['0'])[0]), iz = iz2.get(num(fio[1]));
+        const ins = iD >= 0 && td[iD] ? (td[iD].match(/\d+(?=\s*A)/g) || []).map(Number) : [];
+        ins.forEach(i => { if (iz && (i > iz || i < ib - 0.05)) erros.push(`${f}: ${td.join(' | ')}`); });
+        if (iT >= 0 && ib > 20) erros.push(`${f}: tomada para ${ib} A`);
+      }
+    }
+  }
+  assert.deepStrictEqual(erros, []);
+});
 console.log(`\n${ok} testes passaram.`);
