@@ -35,3 +35,8 @@ Todos os arquivos ficam na raiz do repositório, de propósito: o upload pelo na
 - Toda página cita a edição da norma usada.
 - Revisor técnico (engenheiro eletricista com CREA): em contratação. Não informar revisor até estar formalizado.
 - Registro público das revisões: seção "Registro de revisões" em `sobre.html`.
+
+## Produtos do Mercado Livre
+- `produtos-ml.js`: lista de produtos (link meli.la, categoria, etiquetas de medida). É o único arquivo que muda na revisão mensal.
+- `ofertas.js`: monta a vitrine (`ofertas.html`), a caixa "Material para esta instalação" nas páginas e a sugestão nas calculadoras. Cliques vão para o GA4 como evento `clique_afiliado`.
+- `inserir-ofertas.py`: define quais medidas aparecem em cada página. Rode `python3 inserir-ofertas.py` depois de criar páginas novas.

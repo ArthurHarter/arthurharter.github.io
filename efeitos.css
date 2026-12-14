@@ -346,3 +346,25 @@ main>section{position:relative}
 .dx figcaption{font-size:12.5px;color:var(--muted,#888);margin-top:10px}
 @media (prefers-reduced-motion:reduce){.dx-p,.dx-lbl{transition:none}}
 @media print{.dx-toggle,.dx-hint{display:none}.dx .dx-lbl{opacity:1}}
+
+/* Vitrine Mercado Livre (ofertas.js) */
+.ml-box{max-width:1100px;margin:32px auto;padding:20px 24px;border:1px solid var(--border,#2E2E2E);border-radius:14px;background:var(--surface,#1A1A1A)}
+.ml-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:14px}
+.ml-head span{font-family:Syne,sans-serif;font-weight:700;font-size:1.05rem;color:var(--text,#F0EDE6)}
+.ml-head small,.ml-mais{font-size:.78rem;color:var(--muted,#888)}
+.ml-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.ml-card{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--border,#2E2E2E);border-radius:10px;background:var(--surface2,#242424);color:var(--text,#F0EDE6);text-decoration:none;transition:border-color .2s,transform .2s}
+.ml-card:hover{border-color:var(--yellow,#F5C518);transform:translateY(-2px)}
+.ml-card img,.ml-ico{flex:none;width:72px;height:72px;border-radius:8px;background:#fff;object-fit:contain}
+.ml-ico{display:grid;place-items:center;background:var(--dark,#0F0F0F);color:var(--yellow,#F5C518);font:800 1.6rem Syne,sans-serif}
+.ml-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ml-cat{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--yellow,#F5C518)}
+.ml-txt strong{font-size:.9rem;line-height:1.3}
+.ml-txt small{font-size:.78rem;color:var(--muted,#888);line-height:1.35}
+.ml-txt em{font-style:normal;font-size:.8rem;font-weight:700;color:var(--yellow,#F5C518);margin-top:2px}
+.ml-mais{display:inline-block;margin-top:12px;text-decoration:none}
+.ml-mais:hover{color:var(--yellow,#F5C518)}
+.ml-filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ml-filtros button{font:inherit;font-size:.85rem;padding:7px 14px;border-radius:99px;border:1px solid var(--border,#2E2E2E);background:transparent;color:var(--text,#F0EDE6);cursor:pointer}
+.ml-filtros button.on,.ml-filtros button:hover{background:var(--yellow,#F5C518);border-color:var(--yellow,#F5C518);color:#111}
+.ml-busca{width:100%;margin-bottom:16px;padding:11px 14px;border-radius:10px;border:1px solid var(--border,#2E2E2E);background:var(--surface2,#242424);color:var(--text,#F0EDE6);font:inherit}

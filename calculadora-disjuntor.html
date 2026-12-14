@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://*.adtrafficquality.google; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com https://www.google.com https://td.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://*.adtrafficquality.google; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com https://http2.mlstatic.com; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com https://www.google.com https://td.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D92EY9PKFW"></script>
@@ -292,10 +292,11 @@ footer {
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://guiaeletricafacil.com.br/og-image.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://guiaeletricafacil.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Calculadoras", "item": "https://guiaeletricafacil.com.br/calculadoras.html"}, {"@type": "ListItem", "position": 3, "name": "Dimensionamento de Disjuntor", "item": "https://guiaeletricafacil.com.br/calculadora-disjuntor.html"}]}</script>
-<link rel="stylesheet" href="/efeitos.css?v=10">
-<script src="/efeitos.js?v=10" defer></script>
+<link rel="stylesheet" href="/efeitos.css?v=11">
+<script src="/efeitos.js?v=11" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O disjuntor desarma toda hora. Posso trocar por um maior?", "acceptedAnswer": {"@type": "Answer", "text": "Só se o fio suportar o novo valor (In ≤ Iz). Caso contrário, você remove a proteção do fio. Descubra a causa: sobrecarga, aparelho com defeito ou circuito subdimensionado."}}, {"@type": "Question", "name": "Em 220 V preciso de disjuntor bipolar?", "acceptedAnswer": {"@type": "Answer", "text": "Se o 220 V vem de duas fases (redes 127/220 V), sim: o bipolar desliga as duas fases juntas. Se vem de fase e neutro, o unipolar na fase atende."}}, {"@type": "Question", "name": "Disjuntor substitui o DR?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O disjuntor protege contra sobrecarga e curto; o DR protege pessoas contra choque. Veja quando o DR é obrigatório."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de Disjuntor: Qual Usar? (NBR 5410)", "url": "https://guiaeletricafacil.com.br/calculadora-disjuntor.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Qualquer (navegador)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "inLanguage": "pt-BR", "dateModified": "2026-12-07", "author": {"@type": "Person", "name": "Arthur Barbosa Harter", "url": "https://guiaeletricafacil.com.br/sobre.html"}, "publisher": {"@type": "Organization", "name": "Guia Elétrica Fácil", "url": "https://guiaeletricafacil.com.br/", "logo": {"@type": "ImageObject", "url": "https://guiaeletricafacil.com.br/logo-192.png"}}, "description": "Descubra o disjuntor certo e o fio mínimo para o seu circuito pela regra Ib ≤ In ≤ Iz da NBR 5410, com curva B ou C e cabos agrupados.", "citation": "ABNT NBR 5410:2004, Versão Corrigida:2008 (edição vigente)"}</script>
+<script src="/produtos-ml.js" defer></script><script src="/ofertas.js?v=1" defer></script>
 </head>
 <body>
 
@@ -369,6 +370,7 @@ footer {
       <div class="next-steps" id="nextSteps">
         <h3>💡 Próximo passo</h3>
         <div class="next-grid" id="nextGrid"></div>
+        <div class="ml-box" id="mlCalc" hidden></div>
       </div>
 </div>
   </div>
@@ -453,7 +455,7 @@ function calcular(){
     warnEl.style.display = 'block';
     warnEl.textContent = 'Acima de 125 A ou de 95 mm² o circuito precisa de projeto. Procure um engenheiro eletricista.';
     document.getElementById('howtoBody').innerHTML = '<p>Nenhuma combinação de disjuntor e cabo desta referência atende essa corrente.</p>';
-    document.getElementById('nextGrid').innerHTML = '';
+    document.getElementById('nextGrid').innerHTML = ''; document.getElementById('mlCalc').hidden = true;
     revealPanels();
     return;
   }
@@ -483,6 +485,7 @@ function calcular(){
     <a class="next-card" href="/calculadora-bitola-cabo.html"><div class="nc-q">Quer ajustar temperatura e agrupamento?</div><div class="nc-cta">DIMENSIONAR CABO →</div></a>
     <a class="next-card" href="/calculadora-queda-tensao.html"><div class="nc-q">Circuito longo? Confira a queda de tensão</div><div class="nc-cta">VERIFICAR QUEDA →</div></a>
   `;
+  if(window.ML) ML.mostrar(document.getElementById('mlCalc'), ['disjuntor-' + r.in, 'fio-' + c.secao], 'Material para este circuito');
   revealPanels();
 }
 
