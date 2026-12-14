@@ -233,7 +233,8 @@ const migalha = (itens) => ({ '@context': 'https://schema.org', '@type': 'Breadc
   itemListElement: [['Início', BASE]].concat(itens).map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
 
 function tituloCurto(a, x) {
-  const resp = a.tipo === 'ar' ? `${br(x.rec.cabo.secao)} mm²` : `${br(x.rec.cabo.secao)} mm² e ${x.rec.in} A`;
+  if (a.tipo === 'ar') return `${a.curto}: Corrente, Fio e Disjuntor`;
+  const resp = `${br(x.rec.cabo.secao)} mm² e ${x.rec.in} A`;
   const base = `Fio e Disjuntor para ${a.curto}: ${resp}`;
   const comV = `${base} (${x.v} V)`;
   return comV.length <= 60 ? comV : base;
@@ -248,7 +249,7 @@ function pagina(a) {
     slug,
     titulo: tituloCurto(a, r[0]),
     desc: a.tipo === 'ar'
-      ? `${a.curto}: fio de ${br(r[0].base.cabo.secao)} mm² ` + r.map(x => `em ${x.v} V (${br(x.ib)} A)`).join(' e ') + ', disjuntor do manual, curva C, em circuito próprio. Tabela, calculadora e cuidados.'
+      ? `Quantos amperes puxa: ` + r.map(x => `cerca de ${br(x.ib)} A em ${x.v} V`).join(' e ') + `. Fio de ${br(r[0].base.cabo.secao)} mm² e disjuntor do manual, curva C, em circuito próprio. Calculadora pela etiqueta.`
       : `${a.curto} — ` + r.map(x => `${x.v} V: ${br(x.ib)} A, fio ${br(x.rec.cabo.secao)} mm², disjuntor ${x.rec.in} A`).join(' · ') + '. Tabela, calculadora e cuidados.',
     crumb: `<a href="/fio-e-disjuntor-por-aparelho.html">Por aparelho</a> → ${a.curto}`,
     h1: `Qual fio e disjuntor para <em>${a.nome}</em>?`,
@@ -299,9 +300,11 @@ const FIOS = [
 const tipoFio = s => s === 1.5 ? 'iluminacao' : 'forca';
 function paginaFio(F) {
   const linha = N.TABELA36_B1.find(l => l[0] === F.s), iz2 = linha[1], iz3 = linha[2];
+  const epr = N.TABELA37_B1.find(l => l[0] === F.s)[1]; // cabo de EPR/XLPE (90 °C), p. ex. 0,6/1 kV
   const maxDisj = iz => N.DISJUNTORES.filter(d => d <= iz).pop();
   const dmax = maxDisj(iz2), S = br(F.s);
   const conds = [['Sozinho no eletroduto, 30 °C', 30, 1], ['2 circuitos juntos', 30, 2], ['3 circuitos juntos', 30, 3], ['Local a 40 °C (forro, telhado)', 40, 1], ['3 circuitos juntos a 40 °C', 40, 3]];
+  const linhaEpr = `          <tr><td class="highlight" data-label="Situação">Cabo de EPR ou XLPE (90 °C), sozinho, 30 °C</td><td data-label="Aguenta">${br(epr)} A</td><td data-label="Disjuntor máximo">${maxDisj(epr)} A</td></tr>`;
   const linhasCond = conds.map(([n, t, c]) => { const iz = iz2 * N.FATOR_TEMPERATURA_PVC[t] * N.FATOR_AGRUPAMENTO[c], d = maxDisj(iz);
     return `          <tr><td class="highlight" data-label="Situação">${n}</td><td data-label="Aguenta">${br(Math.floor(iz * 10) / 10)} A</td><td data-label="Disjuntor máximo">${d ? d + ' A' : '—'}</td></tr>`; }).join('\n');
   const pot = [127, 220].map(v => `          <tr><td class="highlight" data-label="Tensão">${v} V</td><td data-label="Disjuntor">${dmax} A</td><td data-label="Potência máxima">${mil(dmax * v)} W</td><td data-label="Distância máx.">${lmax(dmax, F.s, v)} m</td></tr>`).join('\n');
@@ -309,13 +312,14 @@ function paginaFio(F) {
   const faq = [
     [`Fio de ${S} mm² aguenta quantos watts?`, `Com disjuntor de ${dmax} A: até ${mil(dmax * 127)} W em 127 V e ${mil(dmax * 220)} W em 220 V, com o fio sozinho no eletroduto. Agrupado ou em local quente, menos.`],
     [`Qual disjuntor usar com fio de ${S} mm²?`, `No máximo ${dmax} A na condição de referência (Iz = ${br(iz2)} A). Com outros circuitos no mesmo eletroduto o limite cai; veja a tabela acima.`],
+    [`Cabo de ${S} mm² 1 kV aguenta mais amperes?`, `Depende da isolação, não da tensão do cabo. Um cabo 0,6/1 kV com isolação de PVC (70 °C) segue a mesma tabela: ${br(iz2)} A. Com isolação de EPR ou XLPE (90 °C), aguenta ${br(epr)} A (Tabela 37), desde que bornes e disjuntor também suportem 90 °C. Confira a isolação no catálogo do cabo.`],
     ['Flexível e rígido aguentam a mesma corrente?', 'Sim. Na Tabela 36 a capacidade depende da seção, do material, da isolação e do método de instalação, não do tipo de encordoamento.'],
   ];
   const corpoHtml = `  <section>
     <div class="section-inner">
       <div class="answer">
         <h2>Resposta rápida</h2>
-        <p>O fio de <strong>${S} mm²</strong> aguenta <strong>${br(iz2)} A</strong> com 2 condutores carregados (circuito monofásico ou bifásico) e <strong>${br(iz3)} A</strong> com 3 (trifásico), em eletroduto embutido a 30 °C. O disjuntor máximo é de <strong>${dmax} A</strong>, o que dá até ${mil(dmax * 127)} W em 127 V e ${mil(dmax * 220)} W em 220 V.${F.s === 1.5 ? ' Só pode ser usado em iluminação.' : ''}</p>
+        <p>O fio ou cabo de <strong>${S} mm²</strong> com isolação de PVC aguenta <strong>${br(iz2)} A</strong> com 2 condutores carregados (circuito monofásico ou bifásico) e <strong>${br(iz3)} A</strong> com 3 (trifásico), em eletroduto embutido a 30 °C. O disjuntor máximo é de <strong>${dmax} A</strong>, o que dá até ${mil(dmax * 127)} W em 127 V e ${mil(dmax * 220)} W em 220 V.${F.s === 1.5 ? ' Só pode ser usado em iluminação.' : ''} Cabo de EPR ou XLPE (90 °C): <strong>${br(epr)} A</strong>.</p>
       </div>
     </div>
   </section>
@@ -327,8 +331,11 @@ function paginaFio(F) {
         <thead><tr><th>Situação</th><th>Aguenta</th><th>Disjuntor máximo</th></tr></thead>
         <tbody>
 ${linhasCond}
+${linhaEpr}
         </tbody>
       </table>
+      <h2 style="margin-top:40px">Em 220 V o cabo de ${S} mm² aguenta mais amperes?</h2>
+      <p class="section-note" style="font-size:15px;line-height:1.7">Não. O limite é o aquecimento do cobre, então a corrente é a mesma em 127 V e em 220 V: ${br(iz2)} A com isolação de PVC. O que muda é a potência: com disjuntor de ${dmax} A, ${mil(dmax * 127)} W em 127 V e ${mil(dmax * 220)} W em 220 V.</p>
       <h2 style="margin-top:40px">Potência e distância máxima</h2>
       <p class="section-note">Com o disjuntor máximo, fio sozinho no eletroduto. Distância só de ida para queda de tensão de 4% (item 6.2.7), cobre a 70 °C.</p>
       <table class="full-table">
@@ -357,10 +364,10 @@ ${faq.map(([q, t]) => `      <div class="info-box" style="margin-top:12px"><h4>$
   </section>
 `;
   montar({
-    slug, titulo: `Fio ${S} mm² Aguenta Quantos Amperes? ${br(iz2)} A (Tabela)`,
-    desc: `O fio de ${S} mm² aguenta ${br(iz2)} A (${br(iz3)} A no trifásico). Disjuntor máximo de ${dmax} A: até ${mil(dmax * 127)} W em 127 V e ${mil(dmax * 220)} W em 220 V.`,
+    slug, titulo: `Fio ou Cabo de ${S} mm² Aguenta Quantos Amperes? (Tabela)`,
+    desc: `Fio ou cabo de ${S} mm²: ${br(iz2)} A com PVC e ${br(epr)} A com EPR/XLPE (cabo 1 kV de 90 °C). Com 3 circuitos juntos cai para ${br(Math.floor(iz2 * 0.7 * 10) / 10)} A. Veja watts em 127 V e 220 V.`,
     crumb: `<a href="/bitola-de-fios.html">Bitola de fios</a> → ${S} mm²`,
-    h1: `Fio de ${S} mm² aguenta <em>quantos amperes?</em>`,
+    h1: `Fio ou cabo de ${S} mm² aguenta <em>quantos amperes?</em>`,
     sub: 'Capacidade pela NBR 5410, com agrupamento, temperatura, potência em 127 V e 220 V e distância máxima.',
     corpoHtml,
     ld: [migalha([['Bitola de fios', BASE + 'bitola-de-fios.html'], [`Fio ${S} mm²`, BASE + slug]]),

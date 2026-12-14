@@ -16,6 +16,7 @@ t('iluminação 10 A: 1,5 mm²', () => assert.strictEqual(N.escolherSecao(10, { 
 t('agrupamento 3 circuitos: 20 A pede 4 mm² (24 × 0,70 = 16,8 A)', () => assert.strictEqual(N.escolherSecao(20, { circuitos: 3 }).secao, 4));
 t('temperatura 40 °C: 2,5 mm² vale 20,88 A', () => assert(perto(N.escolherSecao(20, { temperatura: 40 }).iz, 20.88)));
 t('3 condutores carregados: 35 mm² = 110 A', () => assert.strictEqual(N.TABELA36_B1[7][2], 110));
+t('Tabela 37 (EPR/XLPE 90 °C): 6 mm² = 54 A, 16 mm² = 100 A e sempre acima da Tabela 36', () => { assert.strictEqual(N.TABELA37_B1[3][1], 54); assert.strictEqual(N.TABELA37_B1[5][1], 100); N.TABELA37_B1.forEach((l, i) => assert(l[1] > N.TABELA36_B1[i][1] && l[2] > N.TABELA36_B1[i][2])); });
 t('ρ do cobre a 70 °C ≈ 0,0206', () => assert(perto(N.resistividade('cobre', 70), 0.0206, 0.0002)));
 t('queda: 25 A, 20 m, 4 mm², 220 V, 70 °C ≈ 2,34 %', () => assert(perto(N.quedaTensao({ corrente: 25, comprimento: 20, secao: 4, tensao: 220 }).pct, 2.34)));
 t('queda aumenta a seção quando passa de 4 %', () => { const r = N.dimensionar(20, { tipo: 'forca', comprimento: 60, tensao: 127 }); assert(r.cabo.secao > 2.5 && r.queda.pct <= 4); });

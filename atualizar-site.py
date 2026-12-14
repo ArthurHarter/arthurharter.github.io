@@ -9,7 +9,7 @@ import datetime, glob, json, os, re, sys
 BASE = 'https://guiaeletricafacil.com.br/'
 AUTOR = 'Arthur Barbosa Harter'
 NBR = 'ABNT NBR 5410:2004, Versão Corrigida:2008 (edição vigente)'
-IGNORAR = {'404.html', 'googleaaee2b92365fe048.html'}
+IGNORAR = {'404.html', 'googleaaee2b92365fe048.html', 'disjuntres.html'}
 SEM_SCHEMA = {'privacidade.html', 'contato.html', 'ofertas.html', 'index.html'}
 REFS = {
     'calculadora-resistores.html': 'eletrônica básica (lei de Ohm, associação de resistores)',

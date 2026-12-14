@@ -12,6 +12,12 @@
     [25, 101, 89], [35, 125, 110], [50, 151, 134], [70, 192, 171], [95, 232, 207]
   ];
 
+  // Tabela 37 — cobre, isolação EPR ou XLPE (90 °C), ambiente 30 °C, método B1. Mesmo formato da Tabela 36.
+  var TABELA37_B1 = [
+    [1.5, 23, 20], [2.5, 31, 28], [4, 42, 37], [6, 54, 48], [10, 75, 66], [16, 100, 88],
+    [25, 133, 117], [35, 164, 144], [50, 198, 175], [70, 253, 222], [95, 306, 269]
+  ];
+
   // Tabela 40 — fator de correção de temperatura ambiente, isolação PVC (linhas não subterrâneas).
   var FATOR_TEMPERATURA_PVC = { 10: 1.22, 15: 1.17, 20: 1.12, 25: 1.06, 30: 1, 35: 0.94, 40: 0.87, 45: 0.79, 50: 0.71, 55: 0.61, 60: 0.5 };
 
@@ -97,7 +103,7 @@
   }
 
   var API = {
-    EDICAO: EDICAO, TABELA36_B1: TABELA36_B1, FATOR_TEMPERATURA_PVC: FATOR_TEMPERATURA_PVC,
+    EDICAO: EDICAO, TABELA36_B1: TABELA36_B1, TABELA37_B1: TABELA37_B1, FATOR_TEMPERATURA_PVC: FATOR_TEMPERATURA_PVC,
     FATOR_AGRUPAMENTO: FATOR_AGRUPAMENTO, SECAO_MINIMA: SECAO_MINIMA, DISJUNTORES: DISJUNTORES,
     resistividade: resistividade, corrente: corrente, escolherSecao: escolherSecao,
     escolherDisjuntor: escolherDisjuntor, dimensionar: dimensionar, quedaTensao: quedaTensao
