@@ -4,7 +4,7 @@
         <div id="ml-vitrine"></div> na página de ofertas. */
 (function(){
   var D = window.PRODUTOS_ML; if(!D) return;
-  var CAT = {fio:'Fios e cabos', disjuntor:'Disjuntores', dr:'DR e DPS', chuveiro:'Chuveiros',
+  var CAT = {fio:'Fios e cabos', disjuntor:'Disjuntores', dps:'DPS e surtos', chuveiro:'Chuveiros',
     ar:'Ar-condicionado', tomada:'Tomadas', quadro:'Quadros', ferramenta:'Ferramentas'};
   var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 
@@ -18,30 +18,38 @@
     return out;
   }
 
+  var brl = function(v){ return 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2}) };
+  var FAIXA = ['', 'Econômico', 'Intermediário', 'Premium'];
   function card(p, origem){
+    var desc = p.o ? Math.round((1 - p.p / p.o) * 100) : 0;
     return '<a class="ml-card" href="' + esc(p.link) + '" target="_blank" rel="sponsored noopener" data-ml-id="' + esc(p.id) + '" data-ml-origem="' + esc(origem) + '">' +
+      (desc ? '<span class="ml-off">-' + desc + '%</span>' : '') +
       (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy" width="96" height="96">' : '<span class="ml-ico">' + esc(CAT[p.cat] || '').charAt(0) + '</span>') +
-      '<span class="ml-txt"><span class="ml-cat">' + esc(CAT[p.cat] || p.cat) + '</span><strong>' + esc(p.nome) + '</strong>' +
-      (p.nota ? '<small>' + esc(p.nota) + '</small>' : '') + '<em>Ver preço →</em></span></a>';
+      '<span class="ml-txt"><span class="ml-cat">' + esc(CAT[p.cat] || p.cat) + (p.f ? ' · ' + FAIXA[p.f] : '') + '</span><strong>' + esc(p.nome) + '</strong>' +
+      (p.nota ? '<small>' + esc(p.nota) + '</small>' : '') +
+      (p.p ? '<span class="ml-preco">' + (p.o ? '<s>' + brl(p.o) + '</s> ' : '') + '<b>' + brl(p.p) + '</b>' + (p.fg ? ' <i>Frete grátis</i>' : '') + '</span>' : '') +
+      '<em>' + (p.p ? 'Ver oferta →' : 'Ver preço →') + '</em></span></a>';
   }
 
   function mostrar(el, tags, titulo){
     var itens = escolher(tags, 3); if(!itens.length){ el.hidden = true; return }
     el.hidden = false;
-    el.innerHTML = '<div class="ml-head"><span>' + esc(titulo || 'Material para esta instalação') + '</span><small>Links de afiliado · lista revisada em ' + esc(D.revisado) + '</small></div>' +
+    el.innerHTML = '<div class="ml-head"><span>' + esc(titulo || 'Material para esta instalação') + '</span><small>Links de afiliado · preços vistos em ' + esc(D.visto) + ', podem ter mudado</small></div>' +
       '<div class="ml-grid">' + itens.map(function(p){ return card(p, location.pathname) }).join('') + '</div>' +
       '<a class="ml-mais" href="/ofertas.html#' + esc(itens[0].cat) + '">Ver todos os materiais selecionados →</a>';
   }
 
   function vitrine(el){
     var cats = Object.keys(CAT).filter(function(c){ return D.itens.some(function(p){ return p.cat === c }) });
-    el.innerHTML = '<div class="ml-filtros" role="tablist"><button data-c="" class="on">Todos</button>' +
+    el.innerHTML = '<div class="ml-filtros" role="tablist"><button data-c="" class="on">Todos</button><button data-c="promo">Em promoção</button>' +
       cats.map(function(c){ return '<button data-c="' + c + '">' + CAT[c] + '</button>' }).join('') +
-      '</div><input class="ml-busca" type="search" placeholder="Buscar: 6 mm², 40 A, 7500 W…" aria-label="Buscar produto"><div class="ml-grid ml-todos"></div>';
-    var grid = el.querySelector('.ml-todos'), busca = el.querySelector('.ml-busca'), cat = (location.hash || '#').slice(1);
+      '</div><div class="ml-barra"><input class="ml-busca" type="search" placeholder="Buscar: 6 mm², 40 A, 7500 W, Lorenzetti…" aria-label="Buscar produto"><select class="ml-ordem" aria-label="Ordenar"><option value="">Mais indicados</option><option value="desc">Maior desconto</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select></div><p class="ml-aviso">Preços vistos em ' + esc(D.visto) + '. Promoções no Mercado Livre mudam rápido: confira no anúncio.</p><div class="ml-grid ml-todos"></div>';
+    var grid = el.querySelector('.ml-todos'), busca = el.querySelector('.ml-busca'), ordem = el.querySelector('.ml-ordem'), cat = (location.hash || '#').slice(1);
     function render(){
       var q = busca.value.toLowerCase().replace(/\s/g, '');
-      var lista = D.itens.filter(function(p){ return (!cat || p.cat === cat) && (!q || (p.nome + p.tags.join('')).toLowerCase().replace(/\s/g, '').indexOf(q) >= 0) });
+      var off = function(p){ return p.o ? 1 - p.p / p.o : 0 }, o = ordem.value;
+      var lista = D.itens.filter(function(p){ return (!cat || p.cat === cat || (cat === 'promo' && p.o)) && (!q || (p.nome + p.tags.join('')).toLowerCase().replace(/\s/g, '').indexOf(q) >= 0) });
+      if(o) lista = lista.slice().sort(function(a, b){ return o === 'desc' ? off(b) - off(a) : !a.p - !b.p || (a.p - b.p) * (o === 'maior' ? -1 : 1) });
       grid.innerHTML = lista.length ? lista.map(function(p){ return card(p, '/ofertas.html') }).join('') : '<p>Nada encontrado. Tente outra medida.</p>';
       el.querySelectorAll('.ml-filtros button').forEach(function(b){ b.classList.toggle('on', b.dataset.c === cat) });
     }
@@ -49,7 +57,7 @@
       if(!e.target.dataset || e.target.dataset.c === undefined) return;
       cat = e.target.dataset.c; history.replaceState(null, '', cat ? '#' + cat : location.pathname); render();
     });
-    busca.addEventListener('input', render); render();
+    busca.addEventListener('input', render); ordem.addEventListener('change', render); render();
   }
 
   document.addEventListener('click', function(e){

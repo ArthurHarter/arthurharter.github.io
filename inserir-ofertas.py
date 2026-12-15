@@ -23,8 +23,8 @@ PAGINAS = {
     'fio-e-disjuntor-por-aparelho.html': 'fio-2.5,fio-6,disjuntor-20',
     'chuveiro-eletrico.html': 'chuveiro-7500,chuveiro-5500,fio-6',
     'torneira-eletrica.html': 'fio-4,disjuntor-32,ferramenta',
-    'disjuntores.html': 'disjuntor-20,disjuntor-40,quadro',
-    'quadro-de-distribuicao-residencial.html': 'quadro,disjuntor-20,disjuntor-40',
+    'disjuntores.html': 'disjuntor-20,disjuntor-40,dps',
+    'quadro-de-distribuicao-residencial.html': 'quadro,dps,disjuntor-20',
     'dividir-circuitos-residencial.html': 'quadro,fio-2.5,disjuntor-20',
     'dimensionar-circuito-residencial.html': 'fio-2.5,disjuntor-20,ferramenta',
     'projeto-eletrico-casa.html': 'quadro,fio-2.5,disjuntor-20',
@@ -33,13 +33,14 @@ PAGINAS = {
     'tomada-10a-ou-20a.html': 'fio-2.5,disjuntor-20,ferramenta',
     'tomadas-padrao.html': 'fio-2.5,disjuntor-20,ferramenta',
     'ar-condicionado.html': 'ar-12000,ar-9000,ar-18000',
+    'dr-diferencial-residual.html': 'dps,quadro,disjuntor-40',
 }
 for a in ('air-fryer', 'micro-ondas', 'lava-loucas', 'maquina-de-lavar', 'forno-eletrico-embutir',
           'secadora-de-roupas', 'aquecedor-eletrico'):
     PAGINAS[f'fio-e-disjuntor-{a}.html'] = 'fio-2.5,disjuntor-16,ferramenta'
 CALC = ('calculadora-disjuntor.html', 'calculadora-bitola-cabo.html')
 
-SCRIPTS = '<script src="/produtos-ml.js" defer></script><script src="/ofertas.js?v=1" defer></script>'
+SCRIPTS = '<script src="/produtos-ml.js" defer></script><script src="/ofertas.js?v=2" defer></script>'
 IMG = 'https://http2.mlstatic.com'
 
 def preparar(h):
