@@ -4,6 +4,7 @@
         <div id="ml-vitrine"></div> na página de ofertas. */
 (function(){
   var D = window.PRODUTOS_ML; if(!D) return;
+  var ZAP = 'https://chat.whatsapp.com/GZYwRFwUgGh00t27EVy3QL';
   var CAT = {fio:'Fios e cabos', disjuntor:'Disjuntores', dps:'DPS e surtos', chuveiro:'Chuveiros',
     ar:'Ar-condicionado', tomada:'Tomadas', quadro:'Quadros', ferramenta:'Ferramentas'};
   var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -36,7 +37,8 @@
     el.hidden = false;
     el.innerHTML = '<div class="ml-head"><span>' + esc(titulo || 'Material para esta instalação') + '</span><small>Links de afiliado · preços vistos em ' + esc(D.visto) + ', podem ter mudado</small></div>' +
       '<div class="ml-grid">' + itens.map(function(p){ return card(p, location.pathname) }).join('') + '</div>' +
-      '<a class="ml-mais" href="/ofertas.html#' + esc(itens[0].cat) + '">Ver todos os materiais selecionados →</a>';
+      '<a class="ml-mais" href="/ofertas.html#' + esc(itens[0].cat) + '">Ver mais opções e promoções →</a>' +
+      '<a class="ml-zap" href="' + ZAP + '" target="_blank" rel="noopener" data-zap="' + esc(location.pathname) + '"><b>WhatsApp</b> Ofertas diárias de material elétrico no nosso grupo: entre grátis →</a>';
   }
 
   function vitrine(el){

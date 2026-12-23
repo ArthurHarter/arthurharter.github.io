@@ -40,7 +40,7 @@ for a in ('air-fryer', 'micro-ondas', 'lava-loucas', 'maquina-de-lavar', 'forno-
     PAGINAS[f'fio-e-disjuntor-{a}.html'] = 'fio-2.5,disjuntor-16,ferramenta'
 CALC = ('calculadora-disjuntor.html', 'calculadora-bitola-cabo.html')
 
-SCRIPTS = '<script src="/produtos-ml.js" defer></script><script src="/ofertas.js?v=2" defer></script>'
+SCRIPTS = '<script src="/produtos-ml.js" defer></script><script src="/ofertas.js?v=3" defer></script>'
 IMG = 'https://http2.mlstatic.com'
 
 def preparar(h):
@@ -54,8 +54,9 @@ for f, tags in PAGINAS.items():
     p = pathlib.Path(f); h = preparar(p.read_text(encoding='utf-8'))
     h = re.sub(r'<!--ml-->.*?<!--/ml-->', '', h, flags=re.S)
     caixa = f'<!--ml--><div class="ml-box" data-ml="{tags}" hidden></div><!--/ml-->'
-    assert '<!-- editorial-stamp -->' in h, f
-    p.write_text(h.replace('<!-- editorial-stamp -->', caixa + '<!-- editorial-stamp -->', 1), encoding='utf-8')
+    # logo depois da primeira seção (resposta rápida ou tabela): a média de leitura é curta
+    i = h.index('</section>', h.index('<main')) + len('</section>')
+    p.write_text(h[:i] + caixa + h[i:], encoding='utf-8')
 
 for f in CALC + ('ofertas.html',):
     p = pathlib.Path(f); p.write_text(preparar(p.read_text(encoding='utf-8')), encoding='utf-8')

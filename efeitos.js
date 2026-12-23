@@ -341,3 +341,6 @@
   function todos() { Array.prototype.forEach.call(document.querySelectorAll('.dx'), iniciar); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', todos); else todos();
 })();
+
+/* clique no grupo de ofertas do WhatsApp (qualquer página) */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-zap]');if(a&&window.gtag)gtag('event','clique_whatsapp',{origem:a.dataset.zap,transport_type:'beacon'})});
