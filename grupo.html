@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://*.adtrafficquality.google; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com https://www.google.com https://td.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Entrando no grupo de ofertas — Guia Elétrica Fácil</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D92EY9PKFW"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-D92EY9PKFW');
+// Página de passagem: registra o canal (?de=site, facebook, video...) e abre o grupo do WhatsApp.
+(function(){
+  var ZAP = 'https://chat.whatsapp.com/GZYwRFwUgGh00t27EVy3QL', foi = false;
+  var de = (new URLSearchParams(location.search).get('de') || 'direto').replace(/[^\w-]/g, '').slice(0, 30);
+  function ir(){ if(!foi){ foi = true; location.replace(ZAP) } }
+  gtag('event', 'entrada_grupo', {canal: de, event_callback: ir, transport_type: 'beacon'});
+  setTimeout(ir, 1200);
+})();
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0F0F0F;color:#F0EDE6;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{display:inline-block;margin-top:16px;padding:12px 22px;border-radius:99px;background:#25D366;color:#0b2414;font-weight:800;text-decoration:none}</style>
+</head>
+<body>
+<div><p>Abrindo o grupo de ofertas no WhatsApp…</p><a href="https://chat.whatsapp.com/GZYwRFwUgGh00t27EVy3QL">Abrir o grupo</a></div>
+</body>
+</html>
