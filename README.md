@@ -40,3 +40,7 @@ Todos os arquivos ficam na raiz do repositório, de propósito: o upload pelo na
 - `produtos-ml.js`: lista de produtos (link meli.la, categoria, etiquetas de medida). É o único arquivo que muda na revisão mensal.
 - `ofertas.js`: monta a vitrine (`ofertas.html`), a caixa "Material para esta instalação" nas páginas e a sugestão nas calculadoras. Cliques vão para o GA4 como evento `clique_afiliado`.
 - `inserir-ofertas.py`: define quais medidas aparecem em cada página. Rode `python3 inserir-ofertas.py` depois de criar páginas novas.
+
+## Detalhes técnicos e orçamento
+- `gerar-detalhes.py` gera `detalhe-GEF-XX.dxf/.pdf/.png` e `detalhes.json` (requer `pip install ezdxf matplotlib`). Para criar um detalhe novo, escreva a função e acrescente em `LISTA`.
+- `detalhes-tecnicos.html` lista os detalhes; `orcamento.html` monta o e-mail de pedido para eletric.facil@gmail.com (evento GA4 `pedido_orcamento`). Downloads geram o evento `download_detalhe`.

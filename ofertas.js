@@ -38,7 +38,7 @@
     el.innerHTML = '<div class="ml-head"><span>' + esc(titulo || 'Material para esta instalação') + '</span><small>Links de afiliado · preços vistos em ' + esc(D.visto) + ', podem ter mudado</small></div>' +
       '<div class="ml-grid">' + itens.map(function(p){ return card(p, location.pathname) }).join('') + '</div>' +
       '<a class="ml-mais" href="/ofertas.html#' + esc(itens[0].cat) + '">Ver mais opções e promoções →</a>' +
-      '<a class="ml-zap" href="' + ZAP + '" target="_blank" rel="noopener" data-zap="' + esc(location.pathname) + '"><b>Grátis</b> Tabela de bolso de fios e disjuntores em PDF: entre no grupo de ofertas do WhatsApp e receba →</a>';
+      '<div class="ml-zapw"><span>🎁 <b>Tabela de bolso grátis</b> + ofertas de material elétrico todo dia</span><a class="zap-btn" href="' + ZAP + '" target="_blank" rel="noopener" data-zap="' + esc(location.pathname) + '">Entrar no grupo do WhatsApp</a></div>';
   }
 
   function vitrine(el){
