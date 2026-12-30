@@ -1,0 +1,37 @@
+[
+ {
+  "cod": "GEF-01",
+  "grupo": "Quadros e proteção",
+  "titulo": "Quadro residencial: diagrama unifilar",
+  "desc": "Unifilar com DPS, 2 DR e 7 circuitos, quadro de cargas e legenda de símbolos IEC.",
+  "arq": "detalhe-GEF-01"
+ },
+ {
+  "cod": "GEF-02",
+  "grupo": "Quadros e proteção",
+  "titulo": "Montagem do quadro de distribuição",
+  "desc": "Vista frontal com trilhos DIN, barramentos N e PE, cotas, itens e lista de materiais.",
+  "arq": "detalhe-GEF-02"
+ },
+ {
+  "cod": "GEF-03",
+  "grupo": "Aterramento",
+  "titulo": "Aterramento com haste e caixa de inspeção",
+  "desc": "Corte com hachuras de solo, concreto e brita, cotas, planta da caixa e materiais.",
+  "arq": "detalhe-GEF-03"
+ },
+ {
+  "cod": "GEF-04",
+  "grupo": "Infraestrutura",
+  "titulo": "Caixa 4×2 embutida e alturas de pontos",
+  "desc": "Vista da parede com alturas cotadas e corte da caixa em alvenaria e reboco.",
+  "arq": "detalhe-GEF-04"
+ },
+ {
+  "cod": "GEF-05",
+  "grupo": "Iluminação",
+  "titulo": "Interruptor paralelo: planta e multifilar",
+  "desc": "Planta do corredor com convenção de condutores e diagrama multifilar.",
+  "arq": "detalhe-GEF-05"
+ }
+]

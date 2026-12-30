@@ -40,7 +40,7 @@ for a in ('air-fryer', 'micro-ondas', 'lava-loucas', 'maquina-de-lavar', 'forno-
     PAGINAS[f'fio-e-disjuntor-{a}.html'] = 'fio-2.5,disjuntor-16,ferramenta'
 CALC = ('calculadora-disjuntor.html', 'calculadora-bitola-cabo.html')
 
-SCRIPTS = '<script src="/produtos-ml.js" defer></script><script src="/ofertas.js?v=4" defer></script>'
+SCRIPTS = '<script src="/produtos-ml.js" defer></script><script src="/ofertas.js?v=5" defer></script>'
 IMG = 'https://http2.mlstatic.com'
 
 def preparar(h):

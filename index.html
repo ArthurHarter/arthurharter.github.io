@@ -438,21 +438,30 @@ footer {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://guiaeletricafacil.com.br/og-image.png">
-<link rel="stylesheet" href="/efeitos.css?v=13">
-<script src="/efeitos.js?v=13" defer></script>
+<link rel="stylesheet" href="/efeitos.css?v=14">
+<script src="/efeitos.js?v=14" defer></script>
+<style>.section-label{color:var(--yellow);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:6px}.prof-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-top:22px}@media(max-width:820px){.prof-grid{grid-template-columns:1fr}}
+.prof-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.prof-card h3{font-family:Syne,sans-serif;font-size:1.15rem}.prof-card p,.prof-card li{color:var(--muted);font-size:.92rem}.prof-card ul{margin-left:18px;display:grid;gap:6px;flex:1}
+.prof-card .hero-cta{align-self:flex-start}.prof-orc{border-color:rgba(245,197,24,.45);background:linear-gradient(160deg,#1f1a0a,var(--surface))}.prof-mail{font-size:.85rem;color:var(--muted)}
+.prof-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.prof-thumbs img{width:100%;height:auto;background:#fff;border-radius:6px;display:block}
+.prof-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}@media(max-width:600px){.prof-nums{grid-template-columns:repeat(2,1fr)}}
+.prof-nums div{text-align:center;padding:14px;border:1px solid var(--border);border-radius:10px;color:var(--muted);font-size:.85rem}.prof-nums b{display:block;font:800 1.8rem Syne,sans-serif;color:var(--yellow)}</style>
 </head>
 <body>
+<div class="topbar"><div class="topbar-in"><a href="mailto:eletric.facil@gmail.com">✉ eletric.facil@gmail.com</a><span class="tb-txt">Projetos elétricos residenciais pela NBR 5410 · detalhes técnicos grátis</span><a href="/orcamento.html" class="tb-cta">Pedir orçamento →</a></div></div>
 <header>
 <div class="header-inner">
 <a href="index.html" class="logo">⚡ Guia Elétrica<span>Fácil</span></a>
 <nav>
 <a href="/bitola-de-fios.html">Bitola de Fios</a>
 <a href="/disjuntores.html">Disjuntores</a>
-<a href="/consumo-eletrico.html">Consumo</a>
+<a href="/detalhes-tecnicos.html">Detalhes CAD</a>
 <a href="/calculadoras.html">Calculadoras</a>
 <a href="/blog.html">Notícias</a>
 <a href="/ebooks.html">E-books</a>
       <a href="/ofertas.html" class="nav-ofertas">Ofertas</a>
+      <a href="/orcamento.html" class="nav-orc">Orçamento</a>
 </nav>
 </div>
 </header>
@@ -519,6 +528,17 @@ footer {
 </div>
 </section>
 
+<section id="profissional" aria-labelledby="prof-h">
+<div class="section-inner">
+<p class="section-label">Para profissionais e para quem vai construir</p>
+<h2 id="prof-h">Detalhes técnicos grátis e projeto elétrico</h2>
+<div class="prof-grid">
+<div class="prof-card"><div class="prof-thumbs"><a href="/detalhe-GEF-01.pdf" target="_blank" rel="noopener" data-det="GEF-01-home"><img src="/detalhe-GEF-01.png" alt="Detalhe GEF-01: Quadro residencial: diagrama unifilar" loading="lazy" width="480" height="345"></a><a href="/detalhe-GEF-02.pdf" target="_blank" rel="noopener" data-det="GEF-02-home"><img src="/detalhe-GEF-02.png" alt="Detalhe GEF-02: Montagem do quadro de distribuição" loading="lazy" width="480" height="345"></a><a href="/detalhe-GEF-03.pdf" target="_blank" rel="noopener" data-det="GEF-03-home"><img src="/detalhe-GEF-03.png" alt="Detalhe GEF-03: Aterramento com haste e caixa de inspeção" loading="lazy" width="480" height="345"></a></div><h3>5 detalhes técnicos em PDF e CAD (A3)</h3><p>Diagrama unifilar com quadro de cargas, montagem do quadro, aterramento, caixa embutida e interruptor paralelo — com lista de materiais, cotas e item da NBR 5410. Sem cadastro.</p><a href="/detalhes-tecnicos.html" class="hero-cta">Baixar detalhes →</a></div>
+<div class="prof-card prof-orc"><h3>Projeto elétrico residencial</h3><ul><li>Planta de pontos e divisão de circuitos</li><li>Quadro de cargas e diagrama unifilar</li><li>Cabos, disjuntores, DR e DPS pela NBR 5410</li><li>Memorial descritivo e lista de materiais</li></ul><a href="/orcamento.html" class="hero-cta">Pedir orçamento →</a><a href="mailto:eletric.facil@gmail.com" class="prof-mail">eletric.facil@gmail.com</a></div>
+</div>
+<div class="prof-nums"><div><b>5</b>detalhes técnicos</div><div><b>11</b>calculadoras</div><div><b>18</b>tabelas por aparelho</div><div><b>148</b>produtos selecionados</div></div>
+</div>
+</section>
 <section id="calculadoras" aria-labelledby="calc-h">
 <div class="section-inner">
 <div class="section-tag">Calculadoras online</div>
@@ -872,7 +892,7 @@ Estimativas de consumo; informe sua tarifa efetiva (R$/kWh) na calculadora. Tari
 <span>© 2026 Guia Elétrica Fácil. Conteúdo informativo — consulte sempre um eletricista habilitado.</span>
 <span>Baseado na ABNT NBR 5410 e em referências técnicas aplicáveis</span>
 </div>
-<p style="text-align:center;font-size:12px;padding:12px">Conteúdo elaborado por Arthur Barbosa Harter · Última atualização: <span id="data-revisao">27/10/2026</span></p></footer>
+<p style="text-align:center;font-size:12px;padding:12px">Conteúdo elaborado por Arthur Barbosa Harter · Última atualização: <span id="data-revisao">27/10/2026</span></p><div class="footer-pro"><a href="/detalhes-tecnicos.html">Detalhes técnicos (CAD)</a><a href="/orcamento.html">Orçamento de projeto</a><a href="/ofertas.html">Ofertas</a><a href="/contato.html">Contato</a><a href="mailto:eletric.facil@gmail.com">eletric.facil@gmail.com</a></div></footer>
 <script>
 (function(){
 var sec=document.getElementById('disjuntores'); if(!sec) return;

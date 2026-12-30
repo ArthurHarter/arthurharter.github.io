@@ -344,3 +344,5 @@
 
 /* clique no grupo de ofertas do WhatsApp (qualquer página) */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-zap]');if(a&&window.gtag)gtag('event','clique_whatsapp',{origem:a.dataset.zap,transport_type:'beacon'})});
+/* download de detalhe técnico */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-det]');if(a&&window.gtag)gtag('event','download_detalhe',{detalhe:a.dataset.det,transport_type:'beacon'})});
